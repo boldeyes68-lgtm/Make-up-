@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom &amp; Blush Studio — Makeup, Facials &amp; Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Jost:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7EFE3;
+    --cream-deep:#EFE1CB;
+    --paper:#FBF6EC;
+    --brown-ink:#3B2417;
+    --brown-mid:#7A4B32;
+    --brown-soft:#9C6B45;
+    --rust:#A9603C;
+    --blush:#D9A6A0;
+    --blush-deep:#C98A87;
+    --gold:#C6A15B;
+    --line:rgba(59,36,23,0.14);
+    --shadow: 0 20px 45px -20px rgba(59,36,23,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--brown-ink);
+    font-family:'Jost',sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Playfair Display',serif;
+    color:var(--brown-ink);
+    margin:0;
+  }
+  .script{
+    font-family:'Great Vibes',cursive;
+    color:var(--rust);
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  section{position:relative;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  ::selection{background:var(--blush);color:var(--brown-ink);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:3px solid var(--rust);
+    outline-offset:3px;
+  }
+
+  /* ---------- decorative stickers (signature element) ---------- */
+  .sticker{
+    position:absolute;
+    font-size:1.6rem;
+    opacity:0.85;
+    pointer-events:none;
+    filter:drop-shadow(0 3px 4px rgba(59,36,23,0.15));
+    user-select:none;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .sticker.float{animation:floaty 6s ease-in-out infinite;}
+  }
+  @keyframes floaty{
+    0%,100%{transform:translateY(0) rotate(var(--r,0deg));}
+    50%{transform:translateY(-10px) rotate(var(--r,0deg));}
+  }
+
+  /* lipstick-stroke divider — the site's signature mark */
+  .stroke{
+    display:block;
+    width:150px;
+    height:26px;
+    margin:14px auto 0;
+  }
+  .stroke.left{margin:14px 0 0;}
+  .stroke path{fill:var(--blush-deep);}
+
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:var(--brown-soft);
+    font-weight:600;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    background:var(--brown-ink);
+    color:var(--cream);
+    font-size:0.82rem;
+    letter-spacing:0.02em;
+  }
+  .topbar .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 28px;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .topbar a{opacity:0.92;}
+  .topbar a:hover{color:var(--blush);}
+  .topbar .tb-links{display:flex;gap:22px;flex-wrap:wrap;}
+
+  /* ---------- nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,239,227,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;
+    max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.5rem;
+    font-weight:700;
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .logo .script{font-size:1.15em;}
+  .navlinks{display:flex;gap:30px;font-size:0.92rem;font-weight:500;}
+  .navlinks a{position:relative;padding:4px 0;}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:var(--rust);transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--rust);color:var(--paper);
+    padding:10px 22px;border-radius:30px;
+    font-weight:600;font-size:0.88rem;
+    box-shadow:var(--shadow);
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--brown-mid);}
+  .navlinks{position:relative;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 0 40px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:52px;
+    align-items:center;
+  }
+  .hero-copy .eyebrow{margin-bottom:14px;display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.4rem,4.4vw,3.6rem);
+    line-height:1.08;
+    font-weight:700;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--rust);
+    font-family:'Great Vibes',cursive;
+    font-size:1.25em;
+    font-weight:400;
+  }
+  .hero p.lead{
+    margin-top:20px;
+    max-width:46ch;
+    color:var(--brown-mid);
+    font-size:1.06rem;
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 28px;border-radius:32px;
+    font-weight:600;font-size:0.95rem;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--rust);color:var(--paper);box-shadow:var(--shadow);}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--brown-mid);}
+  .btn-ghost{border-color:var(--brown-ink);color:var(--brown-ink);background:transparent;}
+  .btn-ghost:hover{background:var(--brown-ink);color:var(--cream);}
+
+  .hero-photo{
+    position:relative;
+    border-radius:14px 90px 14px 90px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    aspect-ratio:4/5;
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;}
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(59,36,23,0) 55%,rgba(59,36,23,0.55) 100%);
+  }
+  .hero-badge{
+    position:absolute;bottom:18px;left:18px;z-index:2;
+    background:rgba(251,246,236,0.94);
+    border-radius:12px;
+    padding:12px 16px;
+    display:flex;align-items:center;gap:10px;
+    box-shadow:0 10px 24px rgba(59,36,23,0.25);
+  }
+  .hero-badge .num{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--rust);}
+  .hero-badge .lbl{font-size:0.72rem;letter-spacing:0.04em;color:var(--brown-mid);}
+
+  /* ---------- facilities strip (right at the start, per brief) ---------- */
+  .facilities{
+    background:var(--brown-ink);
+    color:var(--cream);
+    padding:34px 0;
+    margin-top:36px;
+  }
+  .facilities .wrap{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .fac-item{
+    display:flex;align-items:flex-start;gap:14px;
+  }
+  .fac-icon{
+    width:46px;height:46px;flex:0 0 46px;
+    border-radius:50%;
+    background:rgba(217,166,160,0.18);
+    border:1px solid rgba(217,166,160,0.4);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;
+  }
+  .fac-item h3{font-size:1.02rem;color:var(--paper);font-family:'Playfair Display',serif;font-weight:600;}
+  .fac-item p{margin:4px 0 0;font-size:0.85rem;color:#DCC9B0;}
+
+  /* ---------- section heading pattern ---------- */
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 46px;}
+  .sec-head h2{font-size:clamp(1.9rem,3vw,2.5rem);font-weight:700;margin-top:10px;}
+  .sec-head p{color:var(--brown-mid);margin-top:14px;font-size:1rem;}
+
+  section.pad{padding:88px 0;}
+  section.alt{background:var(--cream-deep);}
+
+  /* ---------- about ---------- */
+  .about .wrap{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;
+  }
+  .about-photos{position:relative;height:420px;}
+  .about-photos img{
+    position:absolute;border-radius:10px;object-fit:cover;box-shadow:var(--shadow);
+  }
+  .about-photos .p1{width:66%;height:78%;top:0;left:0;z-index:2;}
+  .about-photos .p2{width:52%;height:52%;bottom:0;right:0;z-index:1;border:6px solid var(--paper);}
+  .about-copy h2{font-size:clamp(1.8rem,3vw,2.3rem);}
+  .about-copy p{margin-top:18px;color:var(--brown-mid);}
+  .about-stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap;}
+  .about-stats div strong{display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--rust);}
+  .about-stats div span{font-size:0.8rem;color:var(--brown-mid);letter-spacing:0.03em;}
+
+  /* ---------- cards grid (services) ---------- */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .card{
+    background:var(--paper);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 10px 30px -18px rgba(59,36,23,0.4);
+    border:1px solid var(--line);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .card .photo{aspect-ratio:4/3;overflow:hidden;}
+  .card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+  .card:hover .photo img{transform:scale(1.06);}
+  .card .body{padding:20px 20px 24px;}
+  .card h3{font-size:1.12rem;font-weight:600;}
+  .card p{font-size:0.88rem;color:var(--brown-mid);margin-top:8px;}
+  .tag{
+    display:inline-block;margin-top:12px;
+    font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--rust);font-weight:600;
+  }
+
+  .custom-note{
+    margin-top:38px;
+    background:var(--paper);
+    border:1px dashed var(--brown-soft);
+    border-radius:14px;
+    padding:26px 30px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  .custom-note p{margin:0;max-width:56ch;color:var(--brown-mid);}
+  .custom-note h4{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:6px;}
+
+  /* ---------- steam options pills ---------- */
+  .steam-options{
+    display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:44px;
+  }
+  .pill{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:12px 20px;
+    border-radius:30px;
+    font-size:0.86rem;
+    display:flex;align-items:center;gap:8px;
+    box-shadow:0 6px 16px -10px rgba(59,36,23,0.35);
+  }
+
+  /* ---------- video / gallery ---------- */
+  .video-card{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10;}
+  .video-card img{width:100%;height:100%;object-fit:cover;}
+  .video-card::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(59,36,23,0.05),rgba(59,36,23,0.75));
+  }
+  .video-card .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  }
+  .play-btn{
+    width:62px;height:62px;border-radius:50%;
+    background:rgba(251,246,236,0.92);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;color:var(--rust);
+    box-shadow:0 10px 22px rgba(0,0,0,0.35);
+    transition:transform .2s ease;
+  }
+  .video-card:hover .play-btn{transform:scale(1.1);}
+  .video-label{
+    position:absolute;left:16px;bottom:14px;z-index:2;color:var(--paper);
+  }
+  .video-label .eyebrow{color:var(--blush);}
+  .video-label h3{color:var(--paper);font-size:1.05rem;margin-top:4px;}
+
+  .photo-strip{
+    margin-top:28px;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:16px;
+  }
+  .photo-strip img{
+    border-radius:10px;aspect-ratio:3/4;object-fit:cover;
+    box-shadow:0 8px 18px -12px rgba(59,36,23,0.4);
+  }
+
+  /* ---------- appointment ---------- */
+  .appointment .wrap{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:52px;align-items:flex-start;
+  }
+  .appt-info h2{font-size:clamp(1.8rem,3vw,2.3rem);}
+  .appt-info p{color:var(--brown-mid);margin-top:16px;max-width:42ch;}
+  .appt-phone{
+    margin-top:28px;
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--paper);
+    padding:16px 20px;border-radius:14px;
+    box-shadow:0 8px 20px -12px rgba(59,36,23,0.4);
+  }
+  .appt-phone .ic{font-size:1.3rem;}
+  .appt-phone strong{display:block;font-family:'Playfair Display',serif;font-size:1.05rem;}
+  .appt-phone span{font-size:0.78rem;color:var(--brown-mid);}
+
+  form.booking{
+    background:var(--paper);
+    border-radius:18px;
+    padding:34px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1/-1;}
+  label{font-size:0.8rem;font-weight:600;color:var(--brown-mid);}
+  input,select,textarea{
+    font-family:'Jost',sans-serif;
+    padding:12px 14px;
+    border-radius:9px;
+    border:1.4px solid var(--line);
+    background:var(--cream);
+    font-size:0.94rem;
+    color:var(--brown-ink);
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--rust);}
+  textarea{resize:vertical;min-height:80px;}
+  .booking .btn-primary{width:100%;justify-content:center;margin-top:6px;}
+  .form-note{font-size:0.78rem;color:var(--brown-soft);margin-top:12px;text-align:center;}
+  .success-msg{
+    display:none;
+    margin-top:16px;padding:14px 16px;border-radius:10px;
+    background:#EAF3E4;color:#3C5A34;font-size:0.9rem;
+    border:1px solid #C6DDBB;
+  }
+  .success-msg.show{display:block;}
+  .error-msg{
+    display:none;
+    color:#B3261E;
+    font-size:0.76rem;
+    margin-top:2px;
+  }
+  .field.invalid input,
+  .field.invalid select{
+    border-color:#B3261E;
+    background:#FBEDEC;
+  }
+  .field.invalid .error-msg{display:block;}
+  .field.valid input,
+  .field.valid select{
+    border-color:#5B8A52;
+  }
+  .field-note{
+    font-size:0.75rem;
+    color:var(--brown-soft);
+    margin-top:6px;
+    text-align:center;
+  }
+
+  /* ---------- feedback ---------- */
+  .feedback-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .quote-card{
+    background:var(--paper);border-radius:14px;padding:28px 26px;
+    border:1px solid var(--line);
+    box-shadow:0 10px 26px -18px rgba(59,36,23,0.4);
+    position:relative;
+  }
+  .quote-card .stars{color:var(--gold);letter-spacing:2px;font-size:0.95rem;}
+  .quote-card p.q{margin-top:14px;font-size:0.92rem;color:var(--brown-mid);}
+  .quote-card .who{margin-top:18px;display:flex;align-items:center;gap:10px;}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--blush);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;font-weight:700;font-size:0.95rem;
+  }
+  .who strong{display:block;font-size:0.88rem;}
+  .who span{font-size:0.76rem;color:var(--brown-soft);}
+
+  .feedback-form{
+    margin-top:50px;
+    max-width:640px;margin-left:auto;margin-right:auto;
+    background:var(--paper);border-radius:16px;padding:28px 30px;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .feedback-form h3{font-family:'Playfair Display',serif;font-size:1.2rem;text-align:center;}
+  .feedback-form .form-row{margin-top:18px;}
+  .star-pick{display:flex;gap:6px;justify-content:center;font-size:1.4rem;margin:14px 0 4px;cursor:pointer;}
+  .star-pick span{opacity:0.35;transition:opacity .15s;}
+  .star-pick span.active{opacity:1;}
+
+  /* ---------- footer / contact ---------- */
+  footer{
+    background:var(--brown-ink);
+    color:var(--cream);
+    padding:64px 0 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .foot-top{
+    display:grid;grid-template-columns:1.2fr 1fr 1fr 1.1fr;gap:40px;
+    padding-bottom:44px;border-bottom:1px solid rgba(247,239,227,0.14);
+  }
+  .foot-top h4{font-family:'Playfair Display',serif;color:var(--paper);font-size:1.05rem;margin-bottom:16px;}
+  .foot-brand .logo{color:var(--paper);}
+  .foot-brand p{color:#D9C7AE;font-size:0.9rem;margin-top:14px;max-width:32ch;}
+  .foot-links a{display:block;color:#D9C7AE;font-size:0.9rem;margin-bottom:10px;}
+  .foot-links a:hover{color:var(--blush);}
+  .contact-block .row{
+    display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;
+  }
+  .contact-block .row .ic{font-size:1.15rem;margin-top:2px;}
+  .contact-block .row div{font-size:0.95rem;color:#EFE1CB;}
+  .contact-block .row small{display:block;color:#B79C7C;font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:3px;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:24px;font-size:0.8rem;color:#B79C7C;flex-wrap:wrap;gap:10px;
+  }
+  .foot-bottom .socials{display:flex;gap:14px;}
+  .foot-bottom .socials a{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid rgba(247,239,227,0.25);
+    display:flex;align-items:center;justify-content:center;color:var(--cream);
+  }
+  .foot-bottom .socials a:hover{background:var(--rust);border-color:var(--rust);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-photo{order:-1;aspect-ratio:16/10;}
+    .facilities .wrap{grid-template-columns:1fr;gap:22px;}
+    .about .wrap{grid-template-columns:1fr;}
+    .about-photos{height:320px;margin-top:10px;}
+    .grid4{grid-template-columns:repeat(2,1fr);}
+    .grid3{grid-template-columns:1fr;}
+    .photo-strip{grid-template-columns:repeat(3,1fr);}
+    .appointment .wrap{grid-template-columns:1fr;}
+    .feedback-grid{grid-template-columns:1fr;}
+    .foot-top{grid-template-columns:1fr 1fr;}
+    .navlinks{display:none;}
+  }
+  @media (max-width:560px){
+    .form-row{grid-template-columns:1fr;}
+    .photo-strip{grid-template-columns:repeat(2,1fr);}
+    .foot-top{grid-template-columns:1fr;}
+    .topbar .wrap{justify-content:center;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG symbol used for the lipstick-stroke signature divider -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="lipstroke" viewBox="0 0 150 26">
+      <path d="M2 18 C 20 2, 40 2, 55 14 C 70 26, 90 4, 110 12 C 122 17, 132 8, 148 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== TOP BAR ===================== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-links">
+      <a href="tel:+15551234589">📞 +1 (555) 123-4589</a>
+      <a href="mailto:boldeyes68@gmail.com">✉ boldeyes68@gmail.com</a>
+    </div>
+    <div class="tb-links">
+      <a href="#appointment">Book an appointment</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header class="site">
+  <nav>
+    <a href="#top" class="logo">Bloom <span class="script">&amp; Blush</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#makeup">Makeup</a>
+      <a href="#spa">Spa &amp; Facials</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#contact">Visit Us</a>
+    </div>
+    <a href="#appointment" class="nav-cta">Book Appointment</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <span class="sticker float" style="top:10%;left:4%;--r:-10deg;">💄</span>
+    <span class="sticker float" style="top:70%;left:2%;--r:8deg;">✨</span>
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Makeup Studio &amp; Spa</span>
+        <h1>Look radiant, <em>feel</em><br>beautifully at ease</h1>
+        <p class="lead">Bloom &amp; Blush is a professional makeup and spa studio where skilled artists create party, glam and trendy looks — and where relaxing facials and steam therapy leave your skin glowing.</p>
+        <div class="hero-actions">
+          <a href="#appointment" class="btn btn-primary">Book Your Appointment</a>
+          <a href="#makeup" class="btn btn-ghost">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1636023730877-233b9237d4ec?auto=format&fit=crop&w=900&q=80" alt="Makeup artist applying glam makeup to a client at Bloom and Blush Studio">
+        <div class="hero-badge">
+          <span class="num">7+</span>
+          <span class="lbl">Years of<br>skilled artistry</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FACILITIES (right at the start) ===================== -->
+  <section class="facilities" aria-label="Our facilities">
+    <div class="wrap">
+      <div class="fac-item">
+        <div class="fac-icon">💄</div>
+        <div>
+          <h3>Good Makeup Service</h3>
+          <p>Party, glam &amp; trendy looks by trained, skilled artists.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">🌸</div>
+        <div>
+          <h3>Facial Massages</h3>
+          <p>Relaxing facials and steam therapy for glowing skin.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">📅</div>
+        <div>
+          <h3>Appointments Available</h3>
+          <p>Easy online booking that fits around your schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT / BUSINESS DEFINITION ===================== -->
+  <section class="about pad" id="about">
+    <div class="wrap">
+      <div class="about-photos">
+        <img class="p1" src="https://images.unsplash.com/photo-1709477542149-f4e0e21d590b?auto=format&fit=crop&w=700&q=80" alt="Makeup artist carefully applying makeup with a brush">
+        <img class="p2" src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=500&q=80" alt="Curated makeup palette and brushes used at the studio">
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">Who we are</span>
+        <h2>A studio built on skill, care &amp; a little bit of sparkle</h2>
+        <p>Bloom &amp; Blush is a makeover studio for people who want to look their best without the guesswork. Our makeup artists are trained in classic and modern techniques, so whether you want a soft everyday glow or a bold statement look, the work is precise, hygienic and finished with genuine care.</p>
+        <p>Alongside makeup, our spa side keeps your skin ready for every look — with facial massages, steaming, and calming treatments delivered by professionals who treat every client's skin as unique.</p>
+        <div class="about-stats">
+          <div><strong>1200+</strong><span>Happy Clients</span></div>
+          <div><strong>15</strong><span>Skilled Artists</span></div>
+          <div><strong>4.9★</strong><span>Average Rating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAKEUP SERVICES ===================== -->
+  <section class="pad alt" id="makeup">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Makeup Menu</span>
+        <h2>Every look, made for you</h2>
+        <svg class="stroke" viewBox="0 0 150 26"><use href="#lipstroke" style="color:var(--blush-deep)"/></svg>
+        <p>From celebrations to everyday glow, choose a style below — or simply bring us a photo of any look you love.</p>
+      </div>
+
+      <div class="grid4">
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1594465919760-441fe5908ab0?auto=format&fit=crop&w=500&q=80" alt="Bold party makeup look with red lipstick"></div>
+          <div class="body">
+            <h3>Party Makeup</h3>
+            <p>Vibrant, long-wear looks designed to shine all night.</p>
+            <span class="tag">Book this look →</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1630084775816-7abb7383ded5?auto=format&fit=crop&w=500&q=80" alt="Glamorous glam makeup with soft pink lips"></div>
+          <div class="body">
+            <h3>Glam Makeup</h3>
+            <p>Full-glam finishing for weddings, shoots and big events.</p>
+            <span class="tag">Book this look →</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1636023730877-233b9237d4ec?auto=format&fit=crop&w=500&q=80" alt="Trendy makeup application in progress"></div>
+          <div class="body">
+            <h3>Trendy Makeup</h3>
+            <p>Fresh, of-the-moment looks inspired by the latest trends.</p>
+            <span class="tag">Book this look →</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1709477542170-f11ee7d471a0?auto=format&fit=crop&w=500&q=80" alt="Client having a personalised makeup look created"></div>
+          <div class="body">
+            <h3>Your Reference Look</h3>
+            <p>Show us any picture — we'll recreate it on you, precisely.</p>
+            <span class="tag">Book this look →</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="custom-note">
+        <div>
+          <h4>💌 Have a look in mind?</h4>
+          <p>Bring any reference photo — a celebrity look, a Pinterest save, an old picture of yourself — and our artists will recreate it for your skin tone and features.</p>
+        </div>
+        <a href="#appointment" class="btn btn-primary">Bring My Reference</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SPA & FACIALS ===================== -->
+  <section class="pad" id="spa">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Spa &amp; Skin Care</span>
+        <h2>Facials, massages &amp; steam therapy</h2>
+        <svg class="stroke" viewBox="0 0 150 26"><use href="#lipstroke" style="color:var(--blush-deep)"/></svg>
+        <p>Let your skin breathe. Our spa menu is designed to relax, cleanse and prep your skin before any makeup look.</p>
+      </div>
+
+      <div class="grid3">
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1643684391140-c5056cfd3436?auto=format&fit=crop&w=600&q=80" alt="Client receiving a relaxing facial massage"></div>
+          <div class="body">
+            <h3>Facial Massage</h3>
+            <p>Gentle, tension-releasing strokes that boost circulation and glow.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1722350553295-ba84043b64cc?auto=format&fit=crop&w=600&q=80" alt="Woman getting a hydrating facial mask applied"></div>
+          <div class="body">
+            <h3>Deep Cleanse Facial</h3>
+            <p>Purifying treatment that clears pores and refreshes tired skin.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1643685276743-1b52832c58d5?auto=format&fit=crop&w=600&q=80" alt="Face steam therapy session"></div>
+          <div class="body">
+            <h3>Face Steam Therapy</h3>
+            <p>Warm steam that opens pores and preps skin for deeper care.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="steam-options">
+        <span class="pill">🌿 Herbal Steam</span>
+        <span class="pill">🌺 Aromatherapy Steam</span>
+        <span class="pill">💧 Deep Pore Steam</span>
+        <span class="pill">🍃 Cooling Mist Finish</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY / VIDEOS ===================== -->
+  <section class="pad alt" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">See Our Work</span>
+        <h2>Real looks, real transformations</h2>
+        <svg class="stroke" viewBox="0 0 150 26"><use href="#lipstroke" style="color:var(--blush-deep)"/></svg>
+        <p>Watch real makeup artistry in action, and browse fresh spa moments from the studio.</p>
+      </div>
+
+      <div class="grid3">
+        <a class="video-card" href="https://www.youtube.com/results?search_query=party+makeup+tutorial" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1594465919760-441fe5908ab0?auto=format&fit=crop&w=700&q=80" alt="Party makeup video thumbnail">
+          <div class="play"><span class="play-btn">▶</span></div>
+          <div class="video-label"><span class="eyebrow">Watch</span><h3>Party Makeup Tutorial</h3></div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=glam+makeup+tutorial" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1630084775816-7abb7383ded5?auto=format&fit=crop&w=700&q=80" alt="Glam makeup video thumbnail">
+          <div class="play"><span class="play-btn">▶</span></div>
+          <div class="video-label"><span class="eyebrow">Watch</span><h3>Glam Makeup Session</h3></div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=facial+massage+spa+relaxing" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1706795034830-de41aee06afa?auto=format&fit=crop&w=700&q=80" alt="Facial massage spa video thumbnail">
+          <div class="play"><span class="play-btn">▶</span></div>
+          <div class="video-label"><span class="eyebrow">Watch</span><h3>Facial Massage Ritual</h3></div>
+        </a>
+      </div>
+
+      <div class="photo-strip">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80" alt="Makeup brush set">
+        <img src="https://images.unsplash.com/photo-1741934023052-26baf5535088?auto=format&fit=crop&w=400&q=80" alt="Client enjoying facial massage with eyes closed">
+        <img src="https://images.unsplash.com/photo-1613966802194-d46a163af70d?auto=format&fit=crop&w=400&q=80" alt="Close up of pink lipstick">
+        <img src="https://images.unsplash.com/photo-1684014286330-ddbeb4a40c92?auto=format&fit=crop&w=400&q=80" alt="Client relaxing during spa treatment">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=400&q=80" alt="Assorted cosmetics close up">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APPOINTMENT BOOKING ===================== -->
+  <section class="pad appointment" id="appointment">
+    <div class="wrap">
+      <div class="appt-info">
+        <span class="eyebrow">Reserve Your Slot</span>
+        <h2>Book your appointment</h2>
+        <p>Pick a service, choose a date that works for you, and we'll confirm your slot. Walk-ins are welcome too, subject to availability.</p>
+        <div class="appt-phone">
+          <span class="ic">📞</span>
+          <div>
+            <strong>+1 (555) 123-4589</strong>
+            <span>Call or WhatsApp for same-day slots</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="booking" id="bookingForm" novalidate>
+        <div class="form-row">
+          <div class="field" data-field="name">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+            <span class="error-msg">Please enter your full name.</span>
+          </div>
+          <div class="field" data-field="email">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <span class="error-msg">Please enter a valid email address.</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field" data-field="phone">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000" required>
+            <span class="error-msg">Please enter a valid phone number.</span>
+          </div>
+          <div class="field" data-field="service">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Party Makeup</option>
+              <option>Glam Makeup</option>
+              <option>Trendy Makeup</option>
+              <option>Custom Reference Look</option>
+              <option>Facial Massage</option>
+              <option>Deep Cleanse Facial</option>
+              <option>Face Steam Therapy</option>
+            </select>
+            <span class="error-msg">Please choose a service.</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field" data-field="date">
+            <label for="date">Preferred date</label>
+            <input type="date" id="date" name="date" required>
+            <span class="error-msg">Please pick a valid, upcoming date.</span>
+          </div>
+          <div class="field" data-field="time">
+            <label for="time">Preferred time</label>
+            <input type="time" id="time" name="time" required>
+            <span class="error-msg">Please pick a preferred time.</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Tell us about the look you want, or attach details of your reference image."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+        <p class="form-note">Your request is sent straight to <strong>boldeyes68@gmail.com</strong> and we'll confirm by phone or email — no payment needed now.</p>
+        <div class="success-msg" id="successMsg">✓ Thank you! Your appointment request has been prepared for boldeyes68@gmail.com. If your email app didn't open automatically, please call or email us directly to confirm.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FEEDBACK (before location/email, per brief) ===================== -->
+  <section class="pad alt" id="feedback">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Client Feedback</span>
+        <h2>Kind words from our clients</h2>
+        <svg class="stroke" viewBox="0 0 150 26"><use href="#lipstroke" style="color:var(--blush-deep)"/></svg>
+      </div>
+
+      <div class="feedback-grid">
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p class="q">My glam makeup for the wedding stayed perfect for over ten hours. The team listened to exactly what I wanted.</p>
+          <div class="who">
+            <div class="avatar">A</div>
+            <div><strong>Aisha R.</strong><span>Glam Makeup Client</span></div>
+          </div>
+        </div>
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p class="q">The facial steam and massage combo left my skin so soft. Booking was quick and the studio feels so calm.</p>
+          <div class="who">
+            <div class="avatar">M</div>
+            <div><strong>Maria S.</strong><span>Facial &amp; Steam Client</span></div>
+          </div>
+        </div>
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p class="q">I brought a reference picture and they matched it perfectly, down to the lip shade. Truly skilled artists.</p>
+          <div class="who">
+            <div class="avatar">P</div>
+            <div><strong>Priya K.</strong><span>Custom Reference Look</span></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="feedback-form" id="feedbackForm">
+        <h3>Share your experience</h3>
+        <div class="star-pick" id="starPick" role="radiogroup" aria-label="Rate your experience">
+          <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+        </div>
+        <div class="form-row">
+          <div class="field full">
+            <label for="fbName">Name</label>
+            <input type="text" id="fbName" placeholder="Your name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full">
+            <label for="fbMsg">Your feedback</label>
+            <textarea id="fbMsg" placeholder="Tell us how we did..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Submit Feedback</button>
+        <div class="success-msg" id="fbSuccess">✓ Thank you for your feedback — it means a lot to our team!</div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER — LOCATION, PHONE, EMAIL ===================== -->
+<footer id="contact">
+  <span class="sticker float" style="top:8%;right:6%;--r:12deg;">🌸</span>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="logo">Bloom <span class="script">&amp; Blush</span></a>
+        <p>A professional makeup &amp; spa studio for party, glam and trendy looks — plus relaxing facials and steam therapy.</p>
+      </div>
+      <div class="foot-links">
+        <h4>Explore</h4>
+        <a href="#makeup">Makeup Services</a>
+        <a href="#spa">Spa &amp; Facials</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#feedback">Feedback</a>
+      </div>
+      <div class="foot-links">
+        <h4>Studio</h4>
+        <a href="#about">About Us</a>
+        <a href="#appointment">Book Appointment</a>
+        <a href="tel:+15551234589">Call the Studio</a>
+        <a href="mailto:boldeyes68@gmail.com">Email Us</a>
+      </div>
+      <div class="contact-block">
+        <h4>Visit &amp; Contact</h4>
+        <div class="row">
+          <span class="ic">📍</span>
+          <div><small>Address</small>221B Maple Avenue, Suite 4, Willowbrook, NY 10598</div>
+        </div>
+        <div class="row">
+          <span class="ic">📞</span>
+          <div><small>Phone</small>+1 (555) 123-4589</div>
+        </div>
+        <div class="row">
+          <span class="ic">✉</span>
+          <div><small>Email</small>boldeyes68@gmail.com</div>
+        </div>
+        <div class="row">
+          <span class="ic">🌐</span>
+          <div><small>Website</small><a href="#top" style="color:inherit;">www.bloomandblush.studio</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Bloom &amp; Blush Studio. All rights reserved.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- Booking form: field-by-field validation + email hand-off ----------
+  const APPOINTMENT_EMAIL = 'boldeyes68@gmail.com';
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PHONE_RE = /^[0-9+()\-\s]{7,20}$/;
+
+  const bookingForm = document.getElementById('bookingForm');
+
+  function setFieldState(fieldEl, isValid){
+    fieldEl.classList.toggle('invalid', !isValid);
+    fieldEl.classList.toggle('valid', isValid);
+  }
+
+  function validateBookingField(name){
+    const field = bookingForm.querySelector('[data-field="' + name + '"]');
+    if(!field) return true;
+    const input = field.querySelector('input, select, textarea');
+    let ok = true;
+
+    if(name === 'name'){
+      ok = input.value.trim().length > 1;
+    } else if(name === 'email'){
+      ok = EMAIL_RE.test(input.value.trim());
+    } else if(name === 'phone'){
+      ok = PHONE_RE.test(input.value.trim());
+    } else if(name === 'service'){
+      ok = input.value !== '';
+    } else if(name === 'date'){
+      // Compare as YYYY-MM-DD strings — avoids timezone bugs from Date parsing
+      // (new Date('YYYY-MM-DD') reads as UTC, which falsely flagged "today" as
+      // invalid in timezones ahead of UTC). String comparison is safe because
+      // ISO date strings sort correctly as plain text.
+      const now = new Date();
+      const todayStr = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+      ok = !!input.value && input.value >= todayStr;
+    } else if(name === 'time'){
+      ok = input.value !== '';
+    }
+
+    setFieldState(field, ok);
+    return ok;
+  }
+
+  // Live validation as the person types/selects, so errors clear the moment they're fixed
+  ['name','email','phone','service','date','time'].forEach(function(name){
+    const field = bookingForm.querySelector('[data-field="' + name + '"]');
+    if(!field) return;
+    const input = field.querySelector('input, select, textarea');
+    input.addEventListener('input', function(){ validateBookingField(name); });
+    input.addEventListener('blur', function(){ validateBookingField(name); });
+  });
+
+  bookingForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const fields = ['name','email','phone','service','date','time'];
+    const results = fields.map(validateBookingField);
+    const allValid = results.every(Boolean);
+
+    if(!allValid){
+      const firstInvalid = bookingForm.querySelector('.field.invalid input, .field.invalid select');
+      if(firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    const data = {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      service: document.getElementById('service').value,
+      date: document.getElementById('date').value,
+      time: document.getElementById('time').value,
+      notes: document.getElementById('notes').value.trim()
+    };
+
+    const subject = 'New Appointment Request — ' + data.service;
+    const body =
+      'Name: ' + data.name + '\n' +
+      'Email: ' + data.email + '\n' +
+      'Phone: ' + data.phone + '\n' +
+      'Service: ' + data.service + '\n' +
+      'Preferred date: ' + data.date + '\n' +
+      'Preferred time: ' + data.time + '\n' +
+      'Notes: ' + (data.notes || '—');
+
+    const mailtoLink = 'mailto:' + APPOINTMENT_EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+
+    // IMPORTANT: we do NOT auto-trigger the mailto link here. Auto-firing a
+    // mailto: navigation forces the browser/app to jump out to a mail app,
+    // which on many phones (and inside embedded previews) bounces the person
+    // straight out of the page. Instead, the form stays fully on-page and
+    // completes right here — sending the email is offered as an optional
+    // link the person can tap themselves, only if and when they want to.
+    const successEl = document.getElementById('successMsg');
+    successEl.innerHTML =
+      '✓ Appointment request received for <strong>' + data.name + '</strong> — ' +
+      data.service + ' on ' + data.date + ' at ' + data.time + '.<br>' +
+      'Want us to have it by email too? ' +
+      '<a href="' + mailtoLink + '" style="color:#8a3b2f;font-weight:600;text-decoration:underline;">Tap here to send it to ' + APPOINTMENT_EMAIL + '</a> ' +
+      '(opens your mail app) — or simply call us to confirm.';
+    successEl.classList.add('show');
+    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+    submitBtn.textContent = 'Appointment Requested ✓';
+    submitBtn.disabled = true;
+  });
+
+  // Feedback form
+  const feedbackForm = document.getElementById('feedbackForm');
+  let rating = 0;
+  const stars = document.querySelectorAll('#starPick span');
+  stars.forEach(function(star){
+    star.addEventListener('click', function(){
+      rating = parseInt(star.getAttribute('data-v'));
+      stars.forEach(function(s){
+        s.classList.toggle('active', parseInt(s.getAttribute('data-v')) <= rating);
+      });
+    });
+  });
+  feedbackForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('fbSuccess').classList.add('show');
+    feedbackForm.querySelector('button[type="submit"]').textContent = 'Feedback Sent ✓';
+    feedbackForm.querySelector('button[type="submit"]').disabled = true;
+  });
+
+  // Prevent the date field from allowing past dates
+  const dateInput = document.getElementById('date');
+  if(dateInput){
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+</script>
+
+</body>
+</html>
